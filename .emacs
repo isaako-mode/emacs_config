@@ -8,6 +8,12 @@
 
 
 
+;; Load in functions that load the planning templates
+(let ((org-config (expand-file-name "org-planning-templates.el" user-emacs-directory)))
+(when (file-exists-p org-config)
+    (load org-config)))
+
+
 (global-display-line-numbers-mode)
 (setq display-line-numbers-type 'relative)
 
@@ -63,6 +69,29 @@
 
 
 
+;; Set Org Capture File
+
+;; set org directory
+(setq org-directory "/home/isay/notes/")
+
+;;set org file for tasks made from capture
+(setq org-default-notes-file
+      (concat org-directory "org-notes.org"))
+
+
+;; FOR RUNNING PYTHON AND C SOURCE BLOCKS IN ORG_MODE
+(require 'org)
+(org-babel-do-load-languages
+ 'org-babel-load-languages
+ '((python . t)
+   (C . t)
+   (shell . t)))
+
+;; Load in org capture templates
+(require 'org-capture)
+(let ((org-captures (expand-file-name "org-capture-templates.el" user-emacs-directory)))
+(when (file-exists-p org-captures)
+  (load org-captures)))
 
 
 
@@ -207,6 +236,8 @@
   :config
   (add-hook 'prog-mode-hook 'flycheck-mode) ;; always lint my code
   (add-hook 'after-init-hook #'global-flycheck-mode))
+
+;; LSP STUFF ;;
 
 ;; Package for interacting with language servers
 (use-package lsp-mode
