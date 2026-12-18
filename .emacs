@@ -1,4 +1,4 @@
-
+;; -*- lexical-binding: t; -*-
 
 ;;IMPORT LOCAL FILES
 
@@ -14,8 +14,14 @@
     (load org-config)))
 
 
+;; MISC CONFIGS
+
+;; Enable line numbers
 (global-display-line-numbers-mode)
 (setq display-line-numbers-type 'relative)
+
+;; Auto refresh buffer when changes are written disk
+(global-auto-revert-mode 1)
 
 ;; increase horizontal divider size because otherwise it's too thin to adjust buffer widths with the mouse
 (setq window-divider-default-right-width 6)
